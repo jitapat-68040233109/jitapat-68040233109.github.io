@@ -306,7 +306,7 @@
             font-weight: 600;
         }
 
-        /* --- RESUME BOX (ADDED) --- */
+        /* --- RESUME BOX --- */
         .resume-box {
             background: var(--item-bg);
             border: 1px solid var(--glass-border);
@@ -604,7 +604,84 @@
             margin-bottom: 4px;
         }
 
-        /* --- RESUME PREVIEW MODAL (ADDED) --- */
+        /* --- CERTIFICATES SECTION (แบบตัวอย่าง image_ebfcf6.png) --- */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            background: var(--item-hover-bg);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cert-img-wrap {
+            background: var(--preview-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .cert-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .cert-card:hover .cert-img {
+            transform: scale(1.03);
+        }
+
+        .cert-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .cert-issuer {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-top: 4px;
+        }
+
+        .cert-desc {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            line-height: 1.55;
+        }
+
+        .cert-footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+
+        /* --- PREVIEW MODAL --- */
         .resume-modal {
             display: none;
             position: fixed;
@@ -631,7 +708,7 @@
             background: var(--bg-secondary);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
-            max-width: 760px;
+            max-width: 780px;
             width: 100%;
             max-height: 90vh;
             display: flex;
@@ -891,44 +968,6 @@
             color: var(--accent-primary);
         }
 
-        /* --- CONTRIBUTION GRAPH --- */
-        .contribution-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .graph-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(14px, 1fr));
-            gap: 4px;
-            padding: 10px;
-            background: var(--preview-bg);
-            border-radius: 12px;
-        }
-
-        .graph-day {
-            aspect-ratio: 1/1;
-            border-radius: 3px;
-            background: rgba(148, 163, 184, 0.15);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .graph-day:hover {
-            transform: scale(1.4);
-            z-index: 10;
-            border: 1px solid var(--text-primary);
-        }
-
-        .level-0 { background: rgba(148, 163, 184, 0.15); }
-        .level-1 { background: rgba(56, 189, 248, 0.35); }
-        .level-2 { background: rgba(56, 189, 248, 0.55); }
-        .level-3 { background: rgba(56, 189, 248, 0.78); }
-        .level-4 { background: var(--accent-primary); box-shadow: 0 0 8px var(--accent-glow); }
-
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-primary); }
@@ -989,14 +1028,14 @@
                     <div><strong data-i18n="lblNat">สัญชาติ / เชื้อชาติ:</strong> <span data-i18n="valNat">ไทย / ไทย</span></div>
                 </div>
 
-                <!-- กล่องดูและดาวน์โหลดเรซูเม่ (เพิ่มใหม่) -->
+                <!-- กล่องดูและดาวน์โหลดเรซูเม่ -->
                 <div class="resume-box">
                     <div class="resume-box-title">
                         <i class="fas fa-file-alt"></i>
                         <span data-i18n="resumeTitle">เรซูเม่ประวัติส่วนตัว (Resume)</span>
                     </div>
                     <div class="resume-row">
-                        <span class="resume-lang-label" data-i18n="resumeThLabel">ภาษาไทย (Thai)</span>
+                        <span class="resume-lang-label" data-i18n="resumeThLabel">ภาษาไทย (Thai.jpg)</span>
                         <div class="resume-btn-group">
                             <button type="button" class="resume-action-btn" onclick="openResumeModal('Thai.jpg', 'Thai')">
                                 <i class="fas fa-eye"></i> <span data-i18n="btnView">ดู</span>
@@ -1007,7 +1046,7 @@
                         </div>
                     </div>
                     <div class="resume-row">
-                        <span class="resume-lang-label" data-i18n="resumeEnLabel">ภาษาอังกฤษ (English)</span>
+                        <span class="resume-lang-label" data-i18n="resumeEnLabel">ภาษาอังกฤษ (English.jpg)</span>
                         <div class="resume-btn-group">
                             <button type="button" class="resume-action-btn" onclick="openResumeModal('English.jpg', 'English')">
                                 <i class="fas fa-eye"></i> <span data-i18n="btnView">ดู</span>
@@ -1139,6 +1178,33 @@
                 </div>
             </div>
 
+            <!-- ส่วนใบรับรอง (Certificates — แบบตัวอย่าง image_ebfcf6.png) -->
+            <div class="glass-card">
+                <div class="section-header">
+                    <i class="fas fa-certificate"></i> <span data-i18n="secCert">Certificates</span>
+                </div>
+                <div class="cert-grid">
+                    <div class="cert-card" onclick="openResumeModal('UDRU-ET_B2.jpg', 'B2 Upper-Intermediate English')">
+                        <div class="cert-img-wrap">
+                            <img src="UDRU-ET_B2.jpg" alt="UDRU-ET B2 Upper-Intermediate English Certificate" class="cert-img">
+                        </div>
+                        <div>
+                            <h4 class="cert-title" data-i18n="cert1Title">B2 Upper-Intermediate English</h4>
+                            <div class="cert-issuer" data-i18n="cert1Issuer">Udon Thani Rajabhat University · 2026</div>
+                            <p class="cert-desc" data-i18n="cert1Desc">Completed the Udon Thani Rajabhat University English Test (UDRU-ET) at B2 Upper-Intermediate English Level.</p>
+                        </div>
+                        <div class="cert-footer-row" onclick="event.stopPropagation()">
+                            <button type="button" class="resume-action-btn" onclick="openResumeModal('UDRU-ET_B2.jpg', 'B2 Upper-Intermediate English')">
+                                <i class="fas fa-eye"></i> <span data-i18n="btnView">ดู</span>
+                            </button>
+                            <a href="UDRU-ET_B2.jpg" download="UDRU-ET_B2.jpg" class="resume-action-btn">
+                                <i class="fas fa-download"></i> <span data-i18n="btnDownload">ดาวน์โหลด</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- ส่วนประวัติการศึกษาและผลการเรียน (Education & GPA) -->
             <div class="glass-card">
                 <div class="section-header">
@@ -1265,17 +1331,17 @@
         </main>
     </div>
 
-    <!-- Modal สำหรับกดดูเรซูเม่ (เพิ่มใหม่) -->
+    <!-- Modal สำหรับกดดูรูปเรซูเม่ / ใบรับรอง -->
     <div id="resume-modal" class="resume-modal" onclick="handleBackdropClick(event)">
         <div class="resume-modal-box">
             <div class="resume-modal-header">
-                <h3 id="resume-modal-title">Resume Preview</h3>
+                <h3 id="resume-modal-title">Preview</h3>
                 <button type="button" class="resume-action-btn" onclick="closeResumeModal()">
                     <i class="fas fa-times"></i> <span data-i18n="btnClose">ปิด</span>
                 </button>
             </div>
             <div class="resume-modal-body">
-                <img id="resume-modal-img" src="" alt="Resume Image">
+                <img id="resume-modal-img" src="" alt="Preview Image">
             </div>
             <div class="resume-modal-footer">
                 <a id="resume-modal-download" href="" download class="resume-action-btn">
@@ -1306,15 +1372,15 @@
                 lblNat: "สัญชาติ / เชื้อชาติ:",
                 valNat: "ไทย / ไทย",
                 resumeTitle: "เรซูเม่ประวัติส่วนตัว (Resume)",
-                resumeThLabel: "ภาษาไทย ",
-                resumeEnLabel: "ภาษาอังกฤษ ",
+                resumeThLabel: "ภาษาไทย (Thai.jpg)",
+                resumeEnLabel: "ภาษาอังกฤษ (English.jpg)",
                 btnView: "ดู",
                 btnDownload: "ดาวน์โหลด",
                 btnClose: "ปิด",
                 lblFaculty: "คณะ",
                 valFaculty: "วิทยาศาสตร์",
                 lblUni: "สถานศึกษา",
-                valUni: "มหาวิทยาลัยราชภัฏอุดรธานี",
+                valUni: "มรภ.อุดรธานี",
                 lblMajor: "สาขาวิชา",
                 valMajor: "เทคโนโลยีสารสนเทศ (ปี 2 เทียบโอน)",
                 greetingHtml: 'สวัสดีค่ะ! <br>ฉันชื่อ<span style="color: var(--accent-primary);">ปราย</span> (จิราพัชร สามารถ) 👋',
@@ -1343,6 +1409,10 @@
                 langThLevel: "ดีเยี่ยม",
                 langEn: "ภาษาอังกฤษ",
                 langEnLevel: "ปานกลาง",
+                secCert: "Certificates",
+                cert1Title: "B2 Upper-Intermediate English",
+                cert1Issuer: "Udon Thani Rajabhat University · 2026",
+                cert1Desc: "ผ่านการทดสอบภาษาอังกฤษระดับ B2 Upper-Intermediate English Level จากมหาวิทยาลัยราชภัฏอุดรธานี (UDRU-ET)",
                 secEdu: "ประวัติการศึกษาและผลการเรียน",
                 edu1School: "มหาวิทยาลัยราชภัฏอุดรธานี",
                 edu1Gpa: "เกรดเฉลี่ยที่สะสมปัจจุบัน: 3.58",
@@ -1362,11 +1432,8 @@
                 secProjects: "ผลงานที่น่าสนใจ",
                 proj1Desc: "ออกแบบหน้าจอแอปพลิเคชันร้านค้าออนไลน์ ทั้งหน้า Login, Sign Up และหน้าหลักแสดงโปรโมชั่น/คูปองส่วนลด (Project 24/09/68)",
                 proj1Link: "เปิดเล่น Prototype บน Figma",
-                proj2Desc: "ออกแบบภาพโปรโมชั่น ข่าวสาร และบริหารจัดการโพสต์ตามตารางเวลา",
-                proj2Link: "ดูรายละเอียด",
                 proj3Desc: "พัฒนาหน้าเว็บแนะนำตัวและรวบรวมประวัติการศึกษา ทักษะ และผลงาน",
                 proj3Link: "ดูโค้ดบน GitHub",
-                secCode: "ประวัติการเขียนโค้ด (2025-2026)",
                 secContact: "ช่องทางการติดต่อ",
                 contactPhoneTitle: "โทรศัพท์"
             },
@@ -1385,8 +1452,8 @@
                 lblNat: "Nationality / Ethnicity:",
                 valNat: "Thai / Thai",
                 resumeTitle: "Personal Resume",
-                resumeThLabel: "Thai ",
-                resumeEnLabel: "English ",
+                resumeThLabel: "Thai (Thai.jpg)",
+                resumeEnLabel: "English (English.jpg)",
                 btnView: "View",
                 btnDownload: "Download",
                 btnClose: "Close",
@@ -1422,6 +1489,10 @@
                 langThLevel: "Native / Excellent",
                 langEn: "English",
                 langEnLevel: "Intermediate",
+                secCert: "Certificates",
+                cert1Title: "B2 Upper-Intermediate English",
+                cert1Issuer: "Udon Thani Rajabhat University · 2026",
+                cert1Desc: "Completed the Udon Thani Rajabhat University English Test (UDRU-ET) at B2 Upper-Intermediate English Level.",
                 secEdu: "Education & Grades",
                 edu1School: "Udon Thani Rajabhat University",
                 edu1Gpa: "Current GPAX: 3.58",
@@ -1441,11 +1512,8 @@
                 secProjects: "Featured Projects",
                 proj1Desc: "Designed mobile e-commerce UI screens including Login, Sign Up, and Home promotions/coupons flow (Project 24/09/68)",
                 proj1Link: "Open Prototype in Figma",
-                proj2Desc: "Designed promotional banners, announcements, and managed scheduled social media posts",
-                proj2Link: "View Details",
                 proj3Desc: "Developed a responsive personal portfolio website showcasing education, skills, and projects",
                 proj3Link: "View Code on GitHub",
-                secCode: "Coding Activity (2025-2026)",
                 secContact: "Contact",
                 contactPhoneTitle: "Phone"
             }
@@ -1494,16 +1562,14 @@
             startTyping(dict.typingText);
         }
 
-        // ===== RESUME MODAL (ADDED) =====
+        // ===== PREVIEW MODAL =====
         function openResumeModal(fileName, label) {
             const modal = document.getElementById('resume-modal');
             const titleEl = document.getElementById('resume-modal-title');
             const imgEl = document.getElementById('resume-modal-img');
             const dlEl = document.getElementById('resume-modal-download');
 
-            titleEl.textContent = currentLang === 'th'
-                ? `เรซูเม่ (${label}) — ${fileName}`
-                : `Resume (${label}) — ${fileName}`;
+            titleEl.textContent = `${label} — ${fileName}`;
             imgEl.src = fileName;
             dlEl.href = fileName;
             dlEl.setAttribute('download', fileName);
@@ -1549,36 +1615,6 @@
         const savedTheme = localStorage.getItem('portfolio_theme') || 'dark';
         applyTheme(savedTheme);
         setLanguage(currentLang);
-
-        // ===== CONTRIBUTION GRAPH GEN =====
-        const graphContainer = document.getElementById('contribution-graph');
-        const countDisplay = document.getElementById('contribution-count');
-
-        function generateGraph() {
-            if (!graphContainer) return;
-            const days = 160;
-            let totalActivity = 0;
-
-            for (let i = 0; i < days; i++) {
-                const day = document.createElement('div');
-                day.className = 'graph-day';
-
-                const rand = Math.random();
-                let level = 0;
-                if (rand > 0.85) level = 4;
-                else if (rand > 0.7) level = 3;
-                else if (rand > 0.5) level = 2;
-                else if (rand > 0.2) level = 1;
-
-                day.classList.add(`level-${level}`);
-                if (level > 0) totalActivity++;
-
-                day.title = `${level} contributions`;
-                graphContainer.appendChild(day);
-            }
-            if (countDisplay) countDisplay.innerText = `${totalActivity} Days`;
-        }
-        generateGraph();
 
         // ===== CARD HOVER MOUSE EFFECT =====
         document.querySelectorAll('.project-card').forEach(card => {
