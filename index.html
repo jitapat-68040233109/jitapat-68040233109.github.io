@@ -604,12 +604,10 @@
             margin-bottom: 4px;
         }
 
-        /* --- CERTIFICATES SECTION (จัดให้อยู่ตรงกลาง) --- */
+        /* --- CERTIFICATES SECTION (จัดวางแบบเดิม) --- */
         .cert-grid {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             gap: 20px;
         }
 
@@ -618,8 +616,6 @@
             border: 1px solid var(--glass-border);
             border-radius: 16px;
             padding: 18px;
-            width: 100%;
-            max-width: 420px;
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -644,7 +640,7 @@
 
         .cert-img {
             width: 100%;
-            height: 210px;
+            height: 190px;
             object-fit: cover;
             border-radius: 8px;
             display: block;
@@ -1276,6 +1272,33 @@
                 </div>
             </div>
 
+            <!-- ส่วนใบรับรอง (Certificates — อยู่ด้านล่าง "ผลงานที่น่าสนใจ" และจัดวางแบบเดิม) -->
+            <div class="glass-card">
+                <div class="section-header">
+                    <i class="fas fa-certificate"></i> <span data-i18n="secCert">Certificates</span>
+                </div>
+                <div class="cert-grid">
+                    <div class="cert-card" onclick="openResumeModal('UDRU-ET_B2.jpg', 'B2 Upper-Intermediate English')">
+                        <div class="cert-img-wrap">
+                            <img src="UDRU-ET_B2.jpg" alt="UDRU-ET B2 Upper-Intermediate English Certificate" class="cert-img">
+                        </div>
+                        <div>
+                            <h4 class="cert-title" data-i18n="cert1Title">B2 Upper-Intermediate English</h4>
+                            <div class="cert-issuer" data-i18n="cert1Issuer">Udon Thani Rajabhat University · 2026</div>
+                            <p class="cert-desc" data-i18n="cert1Desc">ผ่านการทดสอบภาษาอังกฤษระดับ B2 Upper-Intermediate English Level จากมหาวิทยาลัยราชภัฏอุดรธานี (UDRU-ET)</p>
+                        </div>
+                        <div class="cert-footer-row" onclick="event.stopPropagation()">
+                            <button type="button" class="resume-action-btn" onclick="openResumeModal('UDRU-ET_B2.jpg', 'B2 Upper-Intermediate English')">
+                                <i class="fas fa-eye"></i> <span data-i18n="btnView">ดู</span>
+                            </button>
+                            <a href="UDRU-ET_B2.jpg" download="UDRU-ET_B2.jpg" class="resume-action-btn">
+                                <i class="fas fa-download"></i> <span data-i18n="btnDownload">ดาวน์โหลด</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- ส่วนช่องทางการติดต่อ (Contact) -->
             <div class="glass-card">
                 <div class="section-header">
@@ -1303,33 +1326,6 @@
                             <p>github.com/jitapat-68040233109</p>
                         </div>
                     </a>
-                </div>
-            </div>
-
-            <!-- ส่วนใบรับรอง (Certificates — อยู่ด้านล่างสุดและจัดให้อยู่ตรงกลาง) -->
-            <div class="glass-card">
-                <div class="section-header">
-                    <i class="fas fa-certificate"></i> <span data-i18n="secCert">Certificates</span>
-                </div>
-                <div class="cert-grid">
-                    <div class="cert-card" onclick="openResumeModal('UDRU-ET_B2.jpg', 'B2 Upper-Intermediate English')">
-                        <div class="cert-img-wrap">
-                            <img src="UDRU-ET_B2.jpg" alt="UDRU-ET B2 Upper-Intermediate English Certificate" class="cert-img">
-                        </div>
-                        <div>
-                            <h4 class="cert-title" data-i18n="cert1Title">B2 Upper-Intermediate English</h4>
-                            <div class="cert-issuer" data-i18n="cert1Issuer">Udon Thani Rajabhat University · 2026</div>
-                            <p class="cert-desc" data-i18n="cert1Desc">Completed the Udon Thani Rajabhat University English Test (UDRU-ET) at B2 Upper-Intermediate English Level.</p>
-                        </div>
-                        <div class="cert-footer-row" onclick="event.stopPropagation()">
-                            <button type="button" class="resume-action-btn" onclick="openResumeModal('UDRU-ET_B2.jpg', 'B2 Upper-Intermediate English')">
-                                <i class="fas fa-eye"></i> <span data-i18n="btnView">ดู</span>
-                            </button>
-                            <a href="UDRU-ET_B2.jpg" download="UDRU-ET_B2.jpg" class="resume-action-btn">
-                                <i class="fas fa-download"></i> <span data-i18n="btnDownload">ดาวน์โหลด</span>
-                            </a>
-                        </div>
-                    </div>
                 </div>
             </div>
         </main>
